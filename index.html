@@ -55,6 +55,10 @@
   #msgBox .glass{max-width:min(var(--b-maxw),calc(100vw - 32px));padding:var(--b-pady) var(--b-padx);border-radius:var(--b-radius);line-height:1.7}
   #msgBox .to{font-size:15px;text-align:left}
   #msgBox .msg{font-size:var(--t-size);letter-spacing:var(--t-spacing);white-space:pre-wrap}
+  /* 祝福語跟標題同一種光：米黃→白→淡藍漸層字＋淡藍光暈；多一層很淡的深藍邊，放在淺色雪地上才看得清楚 */
+  #bAgain .glowText{display:inline-block}
+  #msgBox .msg,#bAgain .glowText{background:linear-gradient(90deg,#fff3c4,#ffffff,#bce4ff);-webkit-background-clip:text;background-clip:text;
+    color:transparent;text-shadow:none;filter:drop-shadow(0 0 6px rgba(188,228,255,.7)) drop-shadow(0 1px 1.5px rgba(29,58,115,.55))}
   #msgBox .from{font-size:15px;text-align:right}
   .show{opacity:1 !important}
   #btns{bottom:22px;opacity:0;transition:opacity 1s}
@@ -103,7 +107,7 @@
   <div class="from" id="cFrom"></div>
 </div></div>
 <div id="btns" class="ui">
-  <button id="bAgain" class="glass">再看一次</button>
+  <button id="bAgain" class="glass"><span class="glowText">再看一次</span></button>
 </div>
 <div id="credit">©magiccalicocat</div>
 <button id="gear" title="設定" style="bottom:40px">⚙</button>
@@ -140,7 +144,7 @@ const SETTINGS = [
   { key:'orbit',    name:'可轉動角度',     desc:'手指拖曳時，左右各能轉幾度',                 min:0,   max:80,   step:5,    def:35 },
   { key:'pixel',    name:'畫質',           desc:'越高越清楚但越吃效能，舊電腦調低',           min:0.75,max:2,    step:0.25, def:2 },
 ];
-const STORE = 'xmasCard_v12_settings';
+const STORE = 'xmasCard_v15_settings';
 const CFG = {};
 SETTINGS.forEach(s => CFG[s.key] = s.def);
 try { Object.assign(CFG, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) {}
